@@ -19,6 +19,7 @@ export default function CustomCursor() {
       }
     };
 
+    let frameId: number;
     const animate = () => {
       ringX += (mouseX - ringX) * 0.12;
       ringY += (mouseY - ringY) * 0.12;
@@ -28,7 +29,7 @@ export default function CustomCursor() {
         ringRef.current.style.top = ringY + 'px';
       }
 
-      requestAnimationFrame(animate);
+      frameId = requestAnimationFrame(animate);
     };
 
     const handleMouseEnterLink = () => {
@@ -52,7 +53,7 @@ export default function CustomCursor() {
     };
 
     document.addEventListener('mousemove', handleMouseMove);
-    animate();
+    frameId = requestAnimationFrame(animate);
 
     const links = document.querySelectorAll('a, button, [data-cursor="hover"]');
     links.forEach(link => {
@@ -61,7 +62,12 @@ export default function CustomCursor() {
     });
 
     return () => {
+      cancelAnimationFrame(frameId);
       document.removeEventListener('mousemove', handleMouseMove);
+      links.forEach(link => {
+        link.removeEventListener('mouseenter', handleMouseEnterLink);
+        link.removeEventListener('mouseleave', handleMouseLeaveLink);
+      });
     };
   }, []);
 
