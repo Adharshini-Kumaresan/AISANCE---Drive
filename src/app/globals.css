@@ -363,6 +363,13 @@ body {
   transition: transform 0.15s var(--ease-smooth), width 0.3s, height 0.3s, opacity 0.3s;
 }
 
+/* Hide the decorative cursor for touch and reduced-motion users. */
+@media (prefers-reduced-motion: reduce), (pointer: coarse), (pointer: none) {
+  .custom-cursor {
+    display: none;
+  }
+}
+
 /* Dashboard specific */
 .dashboard-sidebar {
   width: 260px;
